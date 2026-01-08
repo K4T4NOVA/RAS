@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — NOAH marketing agency</title>
+ <link rel="stylesheet" href="style.css">
+ 
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand">NOAH Marketing Agency — Admin Portal</div>
+        <div class="small" id="adminEmailDisplay"></div>
+      </div>
+
+      <nav aria-label="Admin navigation">
+        <button id="navUpdates" class="active">Updates</button>
+        <button id="navHistory">History</button>
+        <button id="navUsers">User Management</button>
+        <button id="navProducts">Products</button>
+      </nav>
+
+      <div class="actions">
+        <button class="btn" id="logout">Logout</button>
+      </div>
+    </header>
+    <main>
+      <section class="card" id="contentArea">
+        <!-- content injected here -->
+      </section>
+
+      <aside class="card">
+        <div style="font-weight:600;margin-bottom:8px">Quick info</div>
+        <div class="small">Use the tabs to switch between admin views.</div>
+        <div style="height:1px;background:#eef3fb;margin:12px 0;border-radius:2px"></div>
+        <div id="quickList" class="list"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="AdminScript.js"></script>
+</body>
+</html>

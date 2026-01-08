@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Login — NOAH marketing agency</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main" aria-labelledby="title">
+      <div class="brand" id="title">NOAH marketing agency — Admin</div>
+      <div class="sub">Sign in to manage updates, history and users.</div>
+
+      <form id="adminLogin" novalidate>
+        <label for="adminEmail">Email</label>
+        <input id="adminEmail" type="email" autocomplete="username" placeholder="admin@noah.com" required />
+
+        <label for="adminPass">Password</label>
+        <input id="adminPass" type="password" autocomplete="current-password" placeholder="••••••••" required />
+
+        <div class="row">
+          <div class="help">Demo cred: admin@noah.com / AdminPass1</div>
+        </div>
+
+        <button type="submit" id="loginBtn">Sign in</button>
+        <div id="adminResult" class="error" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Demo admin credentials
+    const ADMIN_CRED = { email: 'admin@noah.com', password: 'AdminPass1' };
+
+    (function(){
+      const form = document.getElementById('adminLogin');
+      const email = document.getElementById('adminEmail');
+      const pass = document.getElementById('adminPass');
+      const result = document.getElementById('adminResult');
+
+      function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        result.textContent = '';
+
+        const em = (email.value || '').trim();
+        const pw = pass.value || '';
+
+        if (!em || !validEmail(em)) { result.textContent = 'Enter a valid email.'; email.focus(); return; }
+        if (!pw || pw.length < 6) { result.textContent = 'Enter a valid password.'; pass.focus(); return; }
+
+        if (em !== ADMIN_CRED.email || pw !== ADMIN_CRED.password) {
+          result.textContent = 'Invalid admin credentials.';
+          pass.focus();
+          return;
+        }
+
+        // mark admin session and redirect
+        try {
+          sessionStorage.setItem('adminLoggedIn', '1');
+          sessionStorage.setItem('adminEmail', em);
+        } catch(e){}
+
+        window.location.href = 'admin_home.html';
+      });
+    })();
+  </script>
+  
+</body>
+</html>
